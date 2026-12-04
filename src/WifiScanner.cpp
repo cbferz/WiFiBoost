@@ -45,10 +45,10 @@ QString authName(DOT11_AUTH_ALGORITHM auth) {
     case DOT11_AUTH_ALGO_80211_SHARED_KEY: return "WEP";
     case DOT11_AUTH_ALGO_WPA: return "WPA";
     case DOT11_AUTH_ALGO_WPA_PSK: return "WPA-PSK";
-    case DOT11_AUTH_ALGO_WPA2: return "WPA2";
-    case DOT11_AUTH_ALGO_WPA2_PSK: return "WPA2-PSK";
+    case DOT11_AUTH_ALGO_RSNA: return "WPA2";
+    case DOT11_AUTH_ALGO_RSNA_PSK: return "WPA2-PSK";
     case DOT11_AUTH_ALGO_WPA3: return "WPA3";
-    case DOT11_AUTH_ALGO_WPA3_SAE: return "WPA3-SAE";
+    case DOT11_AUTH_ALGO_WPA3_ENT: return "WPA3-Enterprise";
     default: return "Unknown";
     }
 }

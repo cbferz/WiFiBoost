@@ -3,6 +3,7 @@
 #include <wlanapi.h>
 #include <objbase.h>
 #include <QByteArray>
+#include <QtMath>
 
 #pragma comment(lib, "wlanapi.lib")
 

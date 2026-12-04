@@ -1,34 +1,88 @@
 # WiFiBoost Pro
 
-WiFiBoost Pro is a Windows 10/11 x64 desktop application for Wi-Fi inspection and network diagnostics. The project uses C++20, Qt 6 Widgets, Windows Native Wi-Fi API and CMake.
+**WiFiBoost Pro** — приложение для Windows 10 и Windows 11, предназначенное для анализа Wi-Fi, диагностики сетевого подключения и мониторинга качества соединения.
 
-## Current implementation
+Проект разрабатывается на **C++20**, **Qt 6** и **Windows Native Wi-Fi API**. Интерфейс выполнен в тёмном стиле Liquid Glass.
 
-- Native Windows Wi-Fi interface discovery and scan (SSID, BSSID, signal quality, channel, PHY).
-- Connected adapter overview.
-- Reachability/latency diagnostics using ICMP Echo.
-- Glass-inspired dark Qt interface with Russian UI.
-- CMake + Visual Studio 2022 build workflow.
+## Возможности
 
-## Important limitations
+### Уже реализовано в базовой версии
+- Обнаружение Wi-Fi-адаптеров через Windows Native Wi-Fi API.
+- Сканирование доступных беспроводных сетей.
+- Отображение SSID, BSSID, уровня сигнала, диапазона, канала и стандарта Wi-Fi.
+- Информация о текущем подключении и адаптере.
+- Проверка доступности узла и измерение задержки (Ping).
+- Подсчёт потерь пакетов в диагностическом тесте.
+- Автоматическое обновление информации о Wi-Fi.
+- Русскоязычный интерфейс в тёмном стиле Liquid Glass.
 
-Software cannot increase the physical transmit power or sensitivity of a Wi-Fi adapter. WiFiBoost reports actual radio/network state and provides safe, reversible diagnostics. It does not promise artificial speed increases or silently change driver/registry settings.
+### Планируется в редакции Pro
+- **Wi-Fi Analyzer** — расширенная аналитика сетей, диапазонов и каналов.
+- **Ping Monitor** — история задержки, джиттер и потери пакетов.
+- **Speed Test** — измерение скорости загрузки и отдачи с указанием тестового сервера.
+- **DNS Optimizer** — проверка DNS и безопасное изменение настроек с подтверждением пользователя.
+- **Gaming Mode** — отдельный сетевой профиль для игрового сценария.
+- **Adapter Tuning** — диагностика доступных параметров сетевого адаптера.
+- **Auto Optimize** — рекомендации на основе измерений и диагностики.
+- **Live Monitor** — графики состояния сети в реальном времени.
+- **Profiles** — сохранение и переключение пользовательских профилей.
 
-## Build (Windows 10/11, x64)
+> Примечание: перечисленные функции Pro являются планом разработки и не должны считаться уже доступными, пока они не реализованы и не проверены.
 
-Requirements: Visual Studio 2022 (Desktop development with C++), CMake 3.24+, Qt 6.7+ (MSVC 2022 64-bit).
+## Технологии
+
+- C++20
+- Qt 6 Widgets и Qt Network
+- Windows Native Wi-Fi API
+- Windows ICMP API
+- CMake
+- Visual Studio 2022
+- GitHub Actions для автоматической сборки Windows x64
+
+## Сборка из исходников
+
+### Требования
+
+- Windows 10 или Windows 11, x64.
+- Visual Studio 2022 с компонентом «Разработка классических приложений на C++».
+- CMake 3.24 или новее.
+- Qt 6.7 или новее для MSVC 2022 x64.
+
+### Команды PowerShell
+
+Укажите путь к установленной версии Qt:
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH="C:/Qt/6.7.3/msvc2022_64"
 cmake --build build --config Release
 ```
 
-Run `build/Release/WiFiBoost.exe`.
+После успешной сборки исполняемый файл будет находиться здесь:
 
-## Safety
+```text
+build/Release/WiFiBoost.exe
+```
 
-Network tests send ordinary ICMP Echo requests to the configured target. Adapter tuning and DNS changes are not enabled until their behavior, rollback and permissions are implemented and tested.
+## Автоматическая сборка
 
-## License
+В репозитории настроен GitHub Actions workflow для Windows Server 2022. Он собирает приложение в конфигурации Release и публикует ZIP-архив как артефакт запуска workflow.
 
-Proprietary project.
+Сборка считается успешной только после завершения workflow со статусом **Success**.
+
+## Безопасность и ограничения
+
+WiFiBoost предназначен для диагностики и штатного управления сетевыми параметрами.
+
+- Программа не может физически увеличить мощность передатчика или чувствительность Wi-Fi-адаптера.
+- Приложение не должно отключать Защитник Windows, брандмауэр или другие механизмы безопасности.
+- Изменение DNS и системных параметров будет выполняться только после явного подтверждения пользователя.
+- Перед применением системных изменений необходимо сохранять исходные настройки и предусматривать их восстановление.
+- Результаты Ping и Speed Test зависят от провайдера, маршрута, сервера и текущей нагрузки сети. Программа не гарантирует снижение задержки или увеличение скорости.
+
+## Статус проекта
+
+Проект находится в активной разработке. Текущая версия — ранняя базовая реализация; состав функций будет расширяться по мере разработки и тестирования.
+
+## Лицензия
+
+Все права защищены. Условия распространения будут определены отдельно.

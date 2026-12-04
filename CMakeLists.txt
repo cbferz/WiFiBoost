@@ -11,7 +11,7 @@ if(NOT WIN32)
     message(FATAL_ERROR "WiFiBoost currently targets Windows 10/11.")
 endif()
 
-find_package(Qt6 6.7 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 6.7 REQUIRED COMPONENTS Widgets Network)
 
 add_executable(WiFiBoost WIN32
     src/main.cpp
@@ -30,6 +30,7 @@ target_compile_definitions(WiFiBoost PRIVATE
 
 target_link_libraries(WiFiBoost PRIVATE
     Qt6::Widgets
+    Qt6::Network
     wlanapi
     iphlpapi
     ws2_32

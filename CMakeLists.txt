@@ -34,7 +34,6 @@ target_link_libraries(WiFiBoost PRIVATE
     wlanapi
     iphlpapi
     ws2_32
-    iphlpapi
 )
 
 if(MSVC)

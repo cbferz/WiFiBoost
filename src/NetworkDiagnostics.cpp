@@ -1,8 +1,12 @@
 #include "NetworkDiagnostics.h"
+#include <winsock2.h>
+#include <ws2tcpip.h>
 #include <windows.h>
+#include <iphlpapi.h>
 #include <icmpapi.h>
 #include <QHostInfo>
-#include <QElapsedTimer>
+#include <QHostAddress>
+#include <QAbstractSocket>
 #include <QByteArray>
 #include <algorithm>
 
